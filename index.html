@@ -1463,6 +1463,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       'Message: ' + (data.get('message') || 'Not provided')
     ];
 
+    // Fire the GTM conversion event only after all required fields pass validation.
+    // Empty or invalid form clicks will return above and will not be counted.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'valid_whatsapp_enquiry_click'
+    });
+
     var waUrl = 'https://wa.me/917588908914?text=' + encodeURIComponent(lines.join('\n'));
     if (status) status.textContent = 'Opening WhatsApp…';
     window.open(waUrl, '_blank');
