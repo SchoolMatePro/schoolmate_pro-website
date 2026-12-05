@@ -814,6 +814,67 @@ footer{background:#0b1e3a;color:#b8c9e8;padding:50px 0 30px}
   .btn-group{flex-direction:column;align-items:flex-start}
   .btn-primary,.btn-secondary{width:100%;justify-content:center}
 }
+
+/* ============================================================
+   LATEST FACEBOOK UPDATE
+   ============================================================ */
+.facebook-updates-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.facebook-updates-heading{
+  text-align:center;
+  margin-bottom:24px;
+}
+.facebook-updates-heading h2{
+  color:var(--navy);
+  font-size:clamp(1.6rem,3vw,2.25rem);
+  font-weight:800;
+  margin-bottom:8px;
+}
+.facebook-updates-heading h2 span{color:var(--blue2)}
+.facebook-updates-heading p{color:var(--muted)}
+.facebook-post-embed{
+  width:100%;
+  max-width:500px;
+  min-height:783px;
+  margin:0 auto;
+  display:flex;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:var(--shadow);
+}
+.facebook-post-embed iframe{
+  display:block;
+  width:500px;
+  max-width:100%;
+  height:783px;
+  border:0;
+}
+.facebook-page-link{margin-top:18px}
+.facebook-page-link a{
+  display:inline-block;
+  color:#fff;
+  background:#1877f2;
+  padding:11px 20px;
+  border-radius:999px;
+  font-weight:700;
+}
+.facebook-page-link a:hover{background:#145fc0}
+@media(max-width:560px){
+  .facebook-post-embed{
+    border-radius:12px;
+    min-height:783px;
+  }
+  .facebook-post-embed iframe{
+    width:100%;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -842,6 +903,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#modules">Modules</a>
       <a href="#whatsapp">WhatsApp</a>
       <a href="#pricing">Pricing</a>
+      <a href="#facebook-updates">Updates</a>
       <a href="faq.html">FAQ</a>
       <a href="#contact">Contact</a>
       <a class="btn-outline-light" href="https://drive.google.com/file/d/1fqF4Tu8TwMOTnntGSH2uThJxfFALFCVi/view?usp=drive_link"></i> Demo</a>
@@ -1297,6 +1359,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+
+<!-- ============================================================
+     LATEST FACEBOOK UPDATE
+     ============================================================ -->
+<section class="section section-white" id="facebook-updates">
+  <div class="container facebook-updates-container">
+    <div class="facebook-updates-heading">
+      <h2>Latest Updates from <span>SchoolMate Pro</span></h2>
+      <p>Follow our Facebook page for the latest news, features and updates.</p>
+    </div>
+    <div class="facebook-post-embed">
+      <iframe
+        title="SchoolMate Pro Facebook post"
+        src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0tHZiKKkGar6yCGXL5By6vgrWzmKS2DBhCDb9p3fTQ8GJpjzEen36fZmUUB6TrApFl%26id%3D61597230803508&amp;show_text=true&amp;width=500"
+        width="500"
+        height="783"
+        style="border:none;overflow:hidden;"
+        scrolling="no"
+        frameborder="0"
+        allowfullscreen="true"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+      </iframe>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ============================================================
@@ -1467,6 +1555,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Empty or invalid form clicks will return above and will not be counted.
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
+      event: 'contact_form_submit',
+      request_type: data.get('requestType') || '',
+      interested_plan: data.get('plan') || ''
+    });
+    window.dataLayer.push({
+      event: 'whatsapp_enquiry',
+      enquiry_method: 'website_form'
+    });
+    // Keep the existing event name so current GTM triggers continue to work.
+    window.dataLayer.push({
       event: 'valid_whatsapp_enquiry_click'
     });
 
@@ -1475,6 +1573,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     window.open(waUrl, '_blank');
   });
 })();
+
+/* ============================================================
+   SCHOOLMATE PRO TRACKING EVENTS (Google Tag Manager)
+   Container: GTM-K8M8XT3J
+   ============================================================ */
+(function () {
+  window.dataLayer = window.dataLayer || [];
+
+  // One page-view event per page load. Configure a matching Custom Event
+  // trigger in GTM if this event is to be sent to GA4.
+  window.dataLayer.push({
+    event: 'website_visit',
+    page_path: window.location.pathname,
+    page_title: document.title
+  });
+
+  // Count clicks on the actual Google Drive demo ZIP links only.
+  // This records a download-link click, not proof that the file finished downloading.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href]');
+    if (!link) return;
+
+    var href = link.href || '';
+    if (href.indexOf('drive.google.com/file/d/1fqF4Tu8TwMOTnntGSH2uThJxfFALFCVi') !== -1) {
+      window.dataLayer.push({
+        event: 'demo_download',
+        link_url: href,
+        link_text: (link.textContent || '').trim()
+      });
+    }
+  }, true);
+})();
+
 </script>
 </body>
 </html>
