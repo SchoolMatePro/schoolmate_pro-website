@@ -837,11 +837,12 @@ footer{background:#0b1e3a;color:#b8c9e8;padding:50px 0 30px}
 .facebook-updates-heading p{color:var(--muted)}
 .facebook-post-embed{
   width:100%;
-  max-width:500px;
-  min-height:783px;
+  max-width:560px;
   margin:0 auto;
   display:flex;
-  justify-content:center;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
   overflow:hidden;
   border:1px solid var(--line);
   border-radius:16px;
@@ -850,9 +851,9 @@ footer{background:#0b1e3a;color:#b8c9e8;padding:50px 0 30px}
 }
 .facebook-post-embed iframe{
   display:block;
-  width:500px;
+  display:block;
+  width:560px;
   max-width:100%;
-  height:783px;
   border:0;
 }
 .facebook-page-link{margin-top:18px}
@@ -868,7 +869,7 @@ footer{background:#0b1e3a;color:#b8c9e8;padding:50px 0 30px}
 @media(max-width:560px){
   .facebook-post-embed{
     border-radius:12px;
-    min-height:783px;
+    gap:16px;
   }
   .facebook-post-embed iframe{
     width:100%;
@@ -1370,17 +1371,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p>Follow our Facebook page for the latest news, features and updates.</p>
     </div>
     <div class="facebook-post-embed">
-      <iframe
-        title="SchoolMate Pro Facebook post"
-        src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0tHZiKKkGar6yCGXL5By6vgrWzmKS2DBhCDb9p3fTQ8GJpjzEen36fZmUUB6TrApFl%26id%3D61597230803508&amp;show_text=true&amp;width=500"
-        width="500"
-        height="783"
-        style="border:none;overflow:hidden;"
-        scrolling="no"
-        frameborder="0"
-        allowfullscreen="true"
-        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
-      </iframe>
+      <!-- Facebook Reel Video 1 -->
+      <iframe src="https://www.facebook.com/plugins/video.php?height=315&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1708544290889720%2F&show_text=false&width=560&t=0" width="560" height="315" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
+
+      <!-- Facebook Reel Video 2 -->
+      <iframe src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1864471474802657%2F&show_text=true&width=560&t=0" width="560" height="429" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
     </div>
   </div>
 </section>
