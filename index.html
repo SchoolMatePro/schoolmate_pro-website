@@ -1,23 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Tag Manager / Google tag: SchoolMate Pro -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8M8XT3J"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- End Google Tag Manager / Google tag -->
-<!-- Google tag (gtag.js) - Google Ads -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18603444099"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'AW-18603444099');
-</script>
-
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#082b63" name="theme-color"/>
@@ -888,11 +871,6 @@ footer{background:#0b1e3a;color:#b8c9e8;padding:50px 0 30px}
 </style>
 </head>
 <body>
-  <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K8M8XT3J"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-
 <!-- ============================================================
      HEADER / NAVIGATION (contact.html exact)
      ============================================================ -->
@@ -1565,60 +1543,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       'Interested Plan: ' + (data.get('plan') || 'Not decided'),
       'Message: ' + (data.get('message') || 'Not provided')
     ];
-
-    // Fire the GTM conversion event only after all required fields pass validation.
-    // Empty or invalid form clicks will return above and will not be counted.
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
-      event: 'contact_form_submit',
-      request_type: data.get('requestType') || '',
-      interested_plan: data.get('plan') || ''
-    });
-    window.dataLayer.push({
-      event: 'whatsapp_enquiry',
-      enquiry_method: 'website_form'
-    });
-    // Keep the existing event name so current GTM triggers continue to work.
-    window.dataLayer.push({
-      event: 'valid_whatsapp_enquiry_click'
-    });
-
-    var waUrl = 'https://wa.me/918329201181?text=' + encodeURIComponent(lines.join('\n'));
+var waUrl = 'https://wa.me/918329201181?text=' + encodeURIComponent(lines.join('\n'));
     if (status) status.textContent = 'Opening WhatsApp…';
     window.open(waUrl, '_blank');
   });
-})();
-
-/* ============================================================
-   SCHOOLMATE PRO TRACKING EVENTS (Google Tag Manager)
-   Container: GTM-K8M8XT3J
-   ============================================================ */
-(function () {
-  window.dataLayer = window.dataLayer || [];
-
-  // One page-view event per page load. Configure a matching Custom Event
-  // trigger in GTM if this event is to be sent to GA4.
-  window.dataLayer.push({
-    event: 'website_visit',
-    page_path: window.location.pathname,
-    page_title: document.title
-  });
-
-  // Count clicks on the actual Google Drive demo ZIP links only.
-  // This records a download-link click, not proof that the file finished downloading.
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest('a[href]');
-    if (!link) return;
-
-    var href = link.href || '';
-    if (href.indexOf('drive.google.com/file/d/1fqF4Tu8TwMOTnntGSH2uThJxfFALFCVi') !== -1) {
-      window.dataLayer.push({
-        event: 'demo_download',
-        link_url: href,
-        link_text: (link.textContent || '').trim()
-      });
-    }
-  }, true);
 })();
 
 </script>
