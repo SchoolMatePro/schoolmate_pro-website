@@ -1840,7 +1840,7 @@ document.querySelector('.menu-toggle')?.addEventListener('click', function() {
    openOffer();
  }
  if (overlay && !location.hash && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('register.html') && !location.pathname.endsWith('offer.html')) {
-   setTimeout(openOffer, 6500);
+   setTimeout(openOffer, 1000);
  }
  window.addEventListener('hashchange', () => {
    if (location.hash === '#demo-registration') openOffer();
