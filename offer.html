@@ -3,36 +3,6 @@
 .smpro-primary{display:block;margin-top:22px;padding:14px 18px;border-radius:8px;background:#f2c500;color:#173454;font-weight:700;text-align:center;text-decoration:none}
 .smpro-primary:hover{background:#e5ba00}
 .back{display:inline-block;margin:18px 0}
-@media(max-width:600px){.panel{padding:22px 18px}}</style></head><body><main class="wrap"><div class="logo">SCHOOLMATE PRO</div><section class="panel"><h1>Two Academic Years for the Price of One!</h1><p class="sub">Get SchoolMate Pro for two Academic Years by paying for just one year's subscription.</p><div class="smpro-alert"><b>First Academic Year:</b> Up to 31 May 2027<br><b>Second Academic Year:</b> 1 June 2027 to 31 May 2028</div><ul><li>One annual payment</li><li>Two Academic Years access</li><li>No monthly fees</li><li>Offline Windows desktop software</li></ul><p class="sub">This offer covers only the two Academic Years listed above. Offer eligibility and activation are subject to confirmation by SchoolMate Pro.</p><a class="smpro-primary" style="text-align:center;text-decoration:none" href="register.html?source=offer">VIEW OFFER &amp; REGISTER</a></section></main>
-<!-- In-page registration modal: keeps the visitor on the current website page -->
-<style>
-#smpro-reg-modal{display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(5,18,38,.78);padding:18px;align-items:center;justify-content:center}
-#smpro-reg-modal.is-open{display:flex}
-#smpro-reg-dialog{position:relative;width:min(900px,100%);height:min(94vh,900px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column}
-#smpro-reg-bar{height:48px;min-height:48px;background:#0b2f63;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:700 14px Arial,sans-serif}
-#smpro-reg-close{border:0;background:#fff;color:#173454;border-radius:50%;width:30px;height:30px;font-size:22px;line-height:25px;cursor:pointer}
-#smpro-reg-frame{border:0;width:100%;height:calc(100% - 48px);background:#f3f7fc}
-@media(max-width:600px){#smpro-reg-modal{padding:0}#smpro-reg-dialog{height:100dvh;border-radius:0}#smpro-reg-bar{height:44px;min-height:44px}}
-body.smpro-reg-lock{overflow:hidden}
-</style>
-<div id="smpro-reg-modal" aria-hidden="true">
- <section id="smpro-reg-dialog" role="dialog" aria-modal="true" aria-label="SchoolMate Pro Registration">
-  <div id="smpro-reg-bar"><span>SchoolMate Pro – Free Demo Registration</span><button id="smpro-reg-close" type="button" aria-label="Close registration">×</button></div>
-  <iframe id="smpro-reg-frame" title="Free Demo Registration" loading="eager"></iframe>
- </section>
-</div>
-<script>
-(function(){
- const modal=document.getElementById('smpro-reg-modal'),frame=document.getElementById('smpro-reg-frame'),close=document.getElementById('smpro-reg-close');
- if(!modal||!frame||!close)return;
- function openModal(url){frame.src=url;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('smpro-reg-lock');close.focus();}
- function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('smpro-reg-lock');frame.src='about:blank';}
- window.addEventListener('message',function(e){if(e.origin===location.origin && e.data && e.data.type==='SMP_CLOSE_REGISTRATION')closeModal();});
- document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin && /(^|\/)register\.html$/.test(u.pathname)){e.preventDefault();openModal(u.pathname.split('/').pop()+u.search+u.hash);}});
- close.addEventListener('click',closeModal);
- modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))closeModal();});
-})();
-</script>
+@media(max-width:600px){.panel{padding:22px 18px}}</style></head><body><main class="wrap"><div class="logo">SCHOOLMATE PRO</div><section class="panel"><h1>Two Academic Years for the Price of One!</h1><p class="sub">Get SchoolMate Pro for two Academic Years by paying for just one year's subscription.</p><div class="smpro-alert"><b>First Academic Year:</b> Up to 31 May 2027<br><b>Second Academic Year:</b> 1 June 2027 to 31 May 2028</div><ul><li>One annual payment</li><li>Two Academic Years access</li><li>No monthly fees</li><li>Offline Windows desktop software</li></ul><p class="sub">This offer covers only the two Academic Years listed above. Offer eligibility and activation are subject to confirmation by SchoolMate Pro.</p><a class="smpro-primary" style="text-align:center;text-decoration:none" href="download.html#demo-registration">VIEW OFFER &amp; REGISTER</a></section></main>
 
 </body></html>
