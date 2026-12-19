@@ -898,7 +898,7 @@ footer{background:#0b1e3a;color:#b8c9e8;padding:50px 0 30px}
       <a href="#facebook-updates">Updates</a>
       <a href="faq.html">FAQ</a>
       <a href="#contact">Contact</a>
-      <a class="btn-outline-light" href="register.html?source=demo"></i> Demo</a>
+      <a class="btn-outline-light" href="offer.html?source=demo"></i> Demo</a>
       <a href="download.html">Download &amp; Install</a>
     </nav>
     <div class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" role="button" tabindex="0">
@@ -928,7 +928,7 @@ footer{background:#0b1e3a;color:#b8c9e8;padding:50px 0 30px}
         real-time parent communication <span style="color:#2b6cb0;">via WhatsApp</span> — simple and effortless.
       </p>
       <div class="btn-group">
-        <a class="btn-primary" href="register.html?source=demo" rel="noopener">
+        <a class="btn-primary" href="offer.html?source=demo" rel="noopener">
           <i class="fas fa-download"></i> Download Demo ZIP
         </a>
         <a class="btn-secondary" href="#pricing">
@@ -1623,7 +1623,7 @@ var waUrl = 'https://wa.me/917588908914?text=' + encodeURIComponent(lines.join('
  const API_BASE='https://dry-forest-4efcschoolmatepro-enquiries.schoolmatepro.workers.dev';
  function closeOffer(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  function openOffer(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
- if(overlay && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('register.html') && !location.pathname.endsWith('offer.html')) setTimeout(openOffer,6500);
+ if(overlay && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('offer.html')) setTimeout(openOffer,6500);
  if(close)close.addEventListener('click',()=>{closeOffer();sessionStorage.setItem('smproOfferDismissed','1')});
  if(overlay)overlay.addEventListener('click',e=>{if(e.target===overlay){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open')){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
@@ -1646,36 +1646,7 @@ var waUrl = 'https://wa.me/917588908914?text=' + encodeURIComponent(lines.join('
 </script>
 
 
-<!-- In-page registration modal: keeps the visitor on the current website page -->
-<style>
-#smpro-reg-modal{display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(5,18,38,.78);padding:18px;align-items:center;justify-content:center}
-#smpro-reg-modal.is-open{display:flex}
-#smpro-reg-dialog{position:relative;width:min(900px,100%);height:min(94vh,900px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column}
-#smpro-reg-bar{height:48px;min-height:48px;background:#0b2f63;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:700 14px Arial,sans-serif}
-#smpro-reg-close{border:0;background:#fff;color:#173454;border-radius:50%;width:30px;height:30px;font-size:22px;line-height:25px;cursor:pointer}
-#smpro-reg-frame{border:0;width:100%;height:calc(100% - 48px);background:#f3f7fc}
-@media(max-width:600px){#smpro-reg-modal{padding:0}#smpro-reg-dialog{height:100dvh;border-radius:0}#smpro-reg-bar{height:44px;min-height:44px}}
-body.smpro-reg-lock{overflow:hidden}
-</style>
-<div id="smpro-reg-modal" aria-hidden="true">
- <section id="smpro-reg-dialog" role="dialog" aria-modal="true" aria-label="SchoolMate Pro Registration">
-  <div id="smpro-reg-bar"><span>SchoolMate Pro – Free Demo Registration</span><button id="smpro-reg-close" type="button" aria-label="Close registration">×</button></div>
-  <iframe id="smpro-reg-frame" title="Free Demo Registration" loading="eager"></iframe>
- </section>
-</div>
-<script>
-(function(){
- const modal=document.getElementById('smpro-reg-modal'),frame=document.getElementById('smpro-reg-frame'),close=document.getElementById('smpro-reg-close');
- if(!modal||!frame||!close)return;
- function openModal(url){frame.src=url;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('smpro-reg-lock');close.focus();}
- function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('smpro-reg-lock');frame.src='about:blank';}
- window.addEventListener('message',function(e){if(e.origin===location.origin && e.data && e.data.type==='SMP_CLOSE_REGISTRATION')closeModal();});
- document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin && /(^|\/)register\.html$/.test(u.pathname)){e.preventDefault();openModal(u.pathname.split('/').pop()+u.search+u.hash);}});
- close.addEventListener('click',closeModal);
- modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))closeModal();});
-})();
-</script>
+
 
 </body>
 </html>
