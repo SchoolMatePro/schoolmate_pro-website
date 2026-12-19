@@ -1859,7 +1859,19 @@ document.querySelector('.menu-toggle')?.addEventListener('click', function() {
    const data=await r.json();if(!r.ok)throw new Error(data.error||'Unable to save enquiry.');
    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_registration_complete'});
    form.style.display='none';document.querySelector('.smpro-form-intro').textContent='Thank you! Your registration has been saved.';
-   const a=document.createElement('a');a.href=API_BASE+'/api/download/'+encodeURIComponent(data.downloadToken);a.textContent='DOWNLOAD DEMO ZIP';a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_download'});});result.append('Registration successful. Your secure demo download is ready. ',a);
+   const downloadUrl=API_BASE+'/api/download/'+encodeURIComponent(data.downloadToken);
+    const a=document.createElement('a');
+    a.className='smpro-submit';
+    a.style.display='inline-block';
+    a.style.textDecoration='none';
+    a.href=downloadUrl;
+    a.textContent='DOWNLOAD DEMO ZIP';
+    a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_download'});});
+    result.textContent='Registration successful. Your demo download is starting… ';
+    result.append(a);
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'demo_download'});
+    setTimeout(()=>{ window.location.assign(downloadUrl); }, 900);
   }catch(err){result.textContent=err.message;btn.disabled=false;btn.textContent='SAVE & SUBMIT';}
  });
 })();
