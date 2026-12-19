@@ -286,6 +286,10 @@
       .footer-bottom { flex-direction: column; align-items: flex-start; }
     }
   </style>
+
+<style>
+.smpro-limited-offer{display:inline-block;margin:8px 0 2px;padding:6px 12px;border-radius:999px;background:#fff4bf;color:#745300;font-size:13px;font-weight:800;letter-spacing:.2px}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -439,7 +443,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="footer-links">
           <h4>Get in Touch</h4>
-          <a href="https://wa.me/918329201181" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat with us on WhatsApp</a>
+          <a href="https://wa.me/917588908914" rel="noopener"><i class="fab fa-whatsapp"></i> Chat with us on WhatsApp</a>
           <a href="mailto:schoolmatepro@gmail.com"><i class="fas fa-envelope"></i> schoolmatepro@gmail.com</a>
           <a href="index.html"><i class="fas fa-globe"></i> SchoolMate Pro Website</a>
         </div>
@@ -510,11 +514,129 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           'Message: ' + (data.get('message') || 'Not provided')
         ];
 
-        var waUrl = 'https://wa.me/918329201181?text=' + encodeURIComponent(lines.join('\n'));
+        var waUrl = 'https://wa.me/917588908914?text=' + encodeURIComponent(lines.join('\n'));
         if (status) status.textContent = 'Opening WhatsApp…';
         window.open(waUrl, '_blank');
       });
     })();
   </script>
+
+<style>
+#smpro-wa-float{position:fixed;right:22px;bottom:22px;z-index:9998;background:#20c763;color:#fff;border-radius:50px;padding:13px 18px;font:700 14px Arial,sans-serif;text-decoration:none;box-shadow:0 8px 25px #0003;display:flex;gap:9px;align-items:center}
+#smpro-offer-overlay{display:none;position:fixed;inset:0;background:rgba(4,17,37,.82);z-index:2147483000;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
+#smpro-offer-overlay.is-open{display:flex}
+#smpro-offer-box{position:relative;width:min(1080px,97vw);max-height:96vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 25px 80px #0007;font-family:Arial,sans-serif;color:#173454}
+#smpro-offer-head{position:relative;background:linear-gradient(120deg,#17233f,#26365c);color:#fff;text-align:center;padding:24px 64px 18px;border-top:5px solid #f5c400}
+#smpro-offer-head h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px;color:#ffd02f;line-height:1.15}
+#smpro-offer-head p{font-size:16px;line-height:1.4;margin:0;color:#fff}
+#smpro-offer-close{position:absolute;right:18px;top:15px;border:0;border-radius:50%;width:38px;height:38px;background:#f5c400;color:#17233f;font-size:27px;line-height:1;cursor:pointer}
+.smpro-benefits{display:flex;justify-content:center;align-items:center;flex-wrap:nowrap;gap:clamp(10px,2.2vw,28px);padding:15px 20px;background:#f5f8fc;border-bottom:1px solid #e5eaf1;font-size:clamp(11px,1.25vw,14px);font-weight:700;white-space:nowrap}
+.smpro-benefits span{color:#25415f}
+.smpro-form-area{padding:18px 34px 22px}
+.smpro-form-intro{text-align:center;color:#60738a;font-size:14px;margin:0 0 12px}
+.smpro-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
+.smpro-form-grid label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#29435f;min-width:0}
+.smpro-form-grid input{box-sizing:border-box;width:100%;height:39px;padding:8px 11px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#173454;font:14px Arial,sans-serif;min-width:0}
+.smpro-form-grid input:focus{outline:2px solid #bfdbfe;border-color:#287bd0}
+.smpro-consent{display:flex;align-items:flex-start;gap:9px;margin:13px 0;font-size:12px;line-height:1.4;color:#40556c}
+.smpro-consent input{margin:2px 0 0;flex:0 0 auto}
+.smpro-submit{width:100%;border:0;border-radius:9px;background:#f5c400;color:#142b49;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
+.smpro-submit:disabled{opacity:.65;cursor:wait}
+.smpro-privacy{text-align:center;color:#718096;font-size:11px;margin:9px 0 12px}
+.smpro-chat{display:block;text-align:center;text-decoration:none;background:#16a34a;color:white;border-radius:8px;padding:11px 14px;font-size:14px;font-weight:700}
+#smproOfferResult{margin-top:10px;text-align:center;font-size:14px;color:#174477}
+#smproOfferResult a{display:inline-block;margin-top:10px;padding:12px 20px;background:#1769b2;color:#fff;text-decoration:none;border-radius:8px;font-weight:700}
+@media(max-width:760px){.smpro-benefits{flex-wrap:wrap;white-space:normal;gap:8px 14px;justify-content:flex-start}.smpro-benefits span{width:calc(50% - 10px)}.smpro-form-area{padding:15px 18px 18px}.smpro-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#smpro-offer-head{padding:22px 54px 16px}}
+@media(max-width:480px){#smpro-offer-overlay{padding:6px}#smpro-offer-box{width:100%;max-height:98vh;border-radius:14px}#smpro-offer-head h2{font-size:23px}.smpro-form-grid{grid-template-columns:1fr}.smpro-benefits span{width:100%}.smpro-form-area{padding:14px}}
+</style>
+<a id="smpro-wa-float" href="https://wa.me/917588908914?text=Hello%20SchoolMate%20Pro%2C%20I%20need%20more%20information." target="_blank" rel="noopener noreferrer" aria-label="Chat with SchoolMate Pro on WhatsApp"><span style="font-size:20px">◉</span> WhatsApp Chat</a>
+<div id="smpro-offer-overlay" role="dialog" aria-modal="true" aria-labelledby="smpro-offer-title">
+ <div id="smpro-offer-box">
+  <div id="smpro-offer-head"><button id="smpro-offer-close" type="button" aria-label="Close offer">×</button><div style="font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:7px">SPECIAL SCHOOLMATE PRO OFFER</div><h2 id="smpro-offer-title">Two Academic Years for the Price of One!</h2>
+<div class="smpro-limited-offer">✔️ Limited Period Offer</div><p>Get SchoolMate Pro for two Academic Years by paying for just one year.</p></div>
+  <div class="smpro-benefits"><span>✔ One annual payment</span><span>✔ Two Academic Years access</span><span>✔ No monthly fees</span><span>✔ Offline Windows desktop software</span></div>
+  <div style="text-align:center;padding:8px 12px 0;color:#68798d;font-size:12px"><b>1st AY:</b> Up to 31 May 2027 &nbsp; | &nbsp; <b>2nd AY:</b> 1 June 2027 – 31 May 2028</div>
+  <div class="smpro-form-area">
+ <div class="smpro-form-intro">Complete the form to request your free demo. All fields are required.</div>
+ <form id="smproOfferForm">
+  <div class="smpro-form-grid">
+   <label>Full Name *<input name="name" maxlength="100" required autocomplete="name"></label>
+   <label>School / Institution Name *<input name="school" maxlength="150" required></label>
+   <label>Work Email *<input name="email" type="email" maxlength="120" required autocomplete="email"></label>
+   <label>Phone / WhatsApp *<input name="mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required></label>
+   <label>City *<input name="city" maxlength="80" required></label>
+   <label>State *<input name="state" maxlength="80" value="Maharashtra" required></label>
+  </div>
+  <label class="smpro-consent"><input type="checkbox" name="consent" required><span>I agree that SchoolMate Pro may contact me about my demo request and related product information. *</span></label>
+  <button class="smpro-submit" id="smproOfferSubmit" type="submit">SAVE &amp; SUBMIT</button>
+  <div class="smpro-privacy">Your details will be used to respond to this enquiry. Please review our privacy policy before submitting.</div>
+  <div id="smproOfferResult" aria-live="polite"></div>
+ </form>
+</div>
+ </div>
+</div>
+<script>
+(function(){
+ const overlay=document.getElementById('smpro-offer-overlay');
+ const close=document.getElementById('smpro-offer-close');
+ const form=document.getElementById('smproOfferForm');
+ const btn=document.getElementById('smproOfferSubmit');
+ const result=document.getElementById('smproOfferResult');
+ const API_BASE='https://YOUR-WORKER-SUBDOMAIN.workers.dev';
+ function closeOffer(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ function openOffer(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+ if(overlay && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('register.html') && !location.pathname.endsWith('offer.html')) setTimeout(openOffer,6500);
+ if(close)close.addEventListener('click',()=>{closeOffer();sessionStorage.setItem('smproOfferDismissed','1')});
+ if(overlay)overlay.addEventListener('click',e=>{if(e.target===overlay){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open')){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
+ document.querySelectorAll('a[href="offer.html"],a[href^="offer.html?"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openOffer()}));
+ if(form)form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!form.reportValidity())return;
+  btn.disabled=true;btn.textContent='Saving…';result.textContent='';
+  try{
+   if(API_BASE.includes('YOUR-WORKER-SUBDOMAIN'))throw new Error('Secure registration is not active yet. Please contact our AI Assistant on WhatsApp.');
+   const fd=new FormData(form);const payload=Object.fromEntries(fd.entries());payload.consent=!!fd.get('consent');payload.source='offer_popup';
+   const r=await fetch(API_BASE+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   const data=await r.json();if(!r.ok)throw new Error(data.error||'Unable to save enquiry.');
+   window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_registration_complete'});
+   form.style.display='none';document.querySelector('.smpro-form-intro').textContent='Thank you! Your registration has been saved.';
+   const a=document.createElement('a');a.href=API_BASE+'/api/download/'+encodeURIComponent(data.downloadToken);a.textContent='DOWNLOAD DEMO ZIP';a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_download'});});result.append('Registration successful. Your secure demo download is ready. ',a);
+  }catch(err){result.textContent=err.message;btn.disabled=false;btn.textContent='SAVE & SUBMIT';}
+ });
+})();
+</script>
+
+
+<!-- In-page registration modal: keeps the visitor on the current website page -->
+<style>
+#smpro-reg-modal{display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(5,18,38,.78);padding:18px;align-items:center;justify-content:center}
+#smpro-reg-modal.is-open{display:flex}
+#smpro-reg-dialog{position:relative;width:min(900px,100%);height:min(94vh,900px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column}
+#smpro-reg-bar{height:48px;min-height:48px;background:#0b2f63;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:700 14px Arial,sans-serif}
+#smpro-reg-close{border:0;background:#fff;color:#173454;border-radius:50%;width:30px;height:30px;font-size:22px;line-height:25px;cursor:pointer}
+#smpro-reg-frame{border:0;width:100%;height:calc(100% - 48px);background:#f3f7fc}
+@media(max-width:600px){#smpro-reg-modal{padding:0}#smpro-reg-dialog{height:100dvh;border-radius:0}#smpro-reg-bar{height:44px;min-height:44px}}
+body.smpro-reg-lock{overflow:hidden}
+</style>
+<div id="smpro-reg-modal" aria-hidden="true">
+ <section id="smpro-reg-dialog" role="dialog" aria-modal="true" aria-label="SchoolMate Pro Registration">
+  <div id="smpro-reg-bar"><span>SchoolMate Pro – Free Demo Registration</span><button id="smpro-reg-close" type="button" aria-label="Close registration">×</button></div>
+  <iframe id="smpro-reg-frame" title="Free Demo Registration" loading="eager"></iframe>
+ </section>
+</div>
+<script>
+(function(){
+ const modal=document.getElementById('smpro-reg-modal'),frame=document.getElementById('smpro-reg-frame'),close=document.getElementById('smpro-reg-close');
+ if(!modal||!frame||!close)return;
+ function openModal(url){frame.src=url;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('smpro-reg-lock');close.focus();}
+ function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('smpro-reg-lock');frame.src='about:blank';}
+ window.addEventListener('message',function(e){if(e.origin===location.origin && e.data && e.data.type==='SMP_CLOSE_REGISTRATION')closeModal();});
+ document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin && /(^|\/)register\.html$/.test(u.pathname)){e.preventDefault();openModal(u.pathname.split('/').pop()+u.search+u.hash);}});
+ close.addEventListener('click',closeModal);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))closeModal();});
+})();
+</script>
+
 </body>
 </html>

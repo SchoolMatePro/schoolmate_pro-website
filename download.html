@@ -1591,7 +1591,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="download.html">Download &amp; Install</a><a href="faq.html">FAQ</a>
 
 <a href="contact.html">Contact</a>
-<a class="btn-outline-light" href="register.html?source=demo" rel="noopener"><i class="fas fa-download" style="margin-right: 6px;"></i> Demo</a>
+<a class="btn-outline-light" href="download.html#demo-registration" rel="noopener"><i class="fas fa-download" style="margin-right: 6px;"></i> Demo</a>
 </div>
 <div class="menu-toggle">
 <i class="fas fa-bars"></i>
@@ -1603,12 +1603,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <span class="hero-badge"><i class="fas fa-download"></i> Download &amp; Installation Guide</span>
 <h1>Get Started with <span class="gradient-text">SchoolMate Pro.</span></h1>
 <p class="lead">Download the SchoolMate Pro Demo ZIP, extract it on your Windows computer, and launch the desktop application.</p>
-<a class="btn-primary" href="register.html?source=demo" rel="noopener">Download Demo ZIP <i class="fas fa-download"></i></a>
+<a class="btn-primary" href="download.html#demo-registration" rel="noopener">Download Demo ZIP <i class="fas fa-download"></i></a>
 </div></section>
 <section class="section"><div class="container">
 <div class="section-title"><h2>SchoolMate Pro Demo Download</h2><p>The Demo is provided as a ZIP archive containing the Windows application. ZIP packaging is used instead of sharing the EXE directly.</p></div>
 <div class="roadmap-card-grid">
-<article class="roadmap-card"><div class="icon"><i class="fas fa-file-zipper"></i></div><h3>Download Demo ZIP</h3><p>Use the official Google Drive link to download the SchoolMate Pro Demo ZIP archive.</p><a class="btn-primary" href="register.html?source=demo" rel="noopener">Download ZIP <i class="fas fa-download"></i></a></article>
+<article class="roadmap-card"><div class="icon"><i class="fas fa-file-zipper"></i></div><h3>Download Demo ZIP</h3><p>Use the official Google Drive link to download the SchoolMate Pro Demo ZIP archive.</p><a class="btn-primary" href="download.html#demo-registration" rel="noopener">Download ZIP <i class="fas fa-download"></i></a></article>
 <article class="roadmap-card"><div class="icon"><i class="fas fa-shield-halved"></i></div><h3>Use the Official Setup</h3><p>Download and install only the setup file supplied through the official SchoolMate Pro channel. Do not use unknown or modified installer files.</p></article>
 <article class="roadmap-card"><div class="icon"><i class="fas fa-laptop"></i></div><h3>Windows Desktop App</h3><p>SchoolMate Pro is a desktop application. It is not a browser-based school management website.</p></article>
 </div>
@@ -1836,11 +1836,15 @@ document.querySelector('.menu-toggle')?.addEventListener('click', function() {
  const API_BASE='https://dry-forest-4efcschoolmatepro-enquiries.schoolmatepro.workers.dev';
  function closeOffer(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
  function openOffer(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
- if(overlay && location.hash === '#demo-registration') {
-  openOffer();
-} else if(overlay && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('register.html') && !location.pathname.endsWith('offer.html')) {
-  setTimeout(openOffer,6500);
-}
+ if (overlay && location.hash === '#demo-registration') {
+   openOffer();
+ }
+ if (overlay && !location.hash && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('register.html') && !location.pathname.endsWith('offer.html')) {
+   setTimeout(openOffer, 6500);
+ }
+ window.addEventListener('hashchange', () => {
+   if (location.hash === '#demo-registration') openOffer();
+ });
  if(close)close.addEventListener('click',()=>{closeOffer();sessionStorage.setItem('smproOfferDismissed','1')});
  if(overlay)overlay.addEventListener('click',e=>{if(e.target===overlay){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open')){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
@@ -1861,36 +1865,4 @@ document.querySelector('.menu-toggle')?.addEventListener('click', function() {
 })();
 </script>
 
-
-<!-- In-page registration modal: keeps the visitor on the current website page -->
-<style>
-#smpro-reg-modal{display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(5,18,38,.78);padding:18px;align-items:center;justify-content:center}
-#smpro-reg-modal.is-open{display:flex}
-#smpro-reg-dialog{position:relative;width:min(900px,100%);height:min(94vh,900px);background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.35);display:flex;flex-direction:column}
-#smpro-reg-bar{height:48px;min-height:48px;background:#0b2f63;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font:700 14px Arial,sans-serif}
-#smpro-reg-close{border:0;background:#fff;color:#173454;border-radius:50%;width:30px;height:30px;font-size:22px;line-height:25px;cursor:pointer}
-#smpro-reg-frame{border:0;width:100%;height:calc(100% - 48px);background:#f3f7fc}
-@media(max-width:600px){#smpro-reg-modal{padding:0}#smpro-reg-dialog{height:100dvh;border-radius:0}#smpro-reg-bar{height:44px;min-height:44px}}
-body.smpro-reg-lock{overflow:hidden}
-</style>
-<div id="smpro-reg-modal" aria-hidden="true">
- <section id="smpro-reg-dialog" role="dialog" aria-modal="true" aria-label="SchoolMate Pro Registration">
-  <div id="smpro-reg-bar"><span>SchoolMate Pro – Free Demo Registration</span><button id="smpro-reg-close" type="button" aria-label="Close registration">×</button></div>
-  <iframe id="smpro-reg-frame" title="Free Demo Registration" loading="eager"></iframe>
- </section>
-</div>
-<script>
-(function(){
- const modal=document.getElementById('smpro-reg-modal'),frame=document.getElementById('smpro-reg-frame'),close=document.getElementById('smpro-reg-close');
- if(!modal||!frame||!close)return;
- function openModal(url){frame.src=url;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('smpro-reg-lock');close.focus();}
- function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('smpro-reg-lock');frame.src='about:blank';}
- window.addEventListener('message',function(e){if(e.origin===location.origin && e.data && e.data.type==='SMP_CLOSE_REGISTRATION')closeModal();});
- document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);if(u.origin===location.origin && /(^|\/)register\.html$/.test(u.pathname)){e.preventDefault();openModal(u.pathname.split('/').pop()+u.search+u.hash);}});
- close.addEventListener('click',closeModal);
- modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))closeModal();});
-})();
-</script>
-
-</body></html>
+</body>
