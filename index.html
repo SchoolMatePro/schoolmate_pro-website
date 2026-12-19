@@ -1623,7 +1623,7 @@ var waUrl = 'https://wa.me/917588908914?text=' + encodeURIComponent(lines.join('
    openOffer();
  }
  if (overlay && !location.hash && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('register.html') && !location.pathname.endsWith('offer.html')) {
-   setTimeout(openOffer, 6500);
+   setTimeout(openOffer, 1000);
  }
  window.addEventListener('hashchange', () => {
    if (location.hash === '#demo-registration') openOffer();

@@ -1871,7 +1871,13 @@ document.querySelector('.menu-toggle')?.addEventListener('click', function() {
     result.append(a);
     window.dataLayer=window.dataLayer||[];
     window.dataLayer.push({event:'demo_download'});
-    setTimeout(()=>{ window.location.assign(downloadUrl); }, 900);
+    // Start the download without navigating away from the website.
+    // A hidden iframe follows the Worker 302 redirect while this page stays open.
+    const downloadFrame=document.createElement('iframe');
+    downloadFrame.style.display='none';
+    downloadFrame.setAttribute('aria-hidden','true');
+    downloadFrame.src=downloadUrl;
+    document.body.appendChild(downloadFrame);
   }catch(err){result.textContent=err.message;btn.disabled=false;btn.textContent='SAVE & SUBMIT';}
  });
 })();
