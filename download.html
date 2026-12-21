@@ -1827,60 +1827,162 @@ document.querySelector('.menu-toggle')?.addEventListener('click', function() {
  </div>
 </div>
 <script>
-(function(){
- const overlay=document.getElementById('smpro-offer-overlay');
- const close=document.getElementById('smpro-offer-close');
- const form=document.getElementById('smproOfferForm');
- const btn=document.getElementById('smproOfferSubmit');
- const result=document.getElementById('smproOfferResult');
- const API_BASE='https://dry-forest-4efcschoolmatepro-enquiries.schoolmatepro.workers.dev';
- function closeOffer(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- function openOffer(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
- if (overlay && location.hash === '#demo-registration') {
-   openOffer();
- }
- if (overlay && !location.hash && !sessionStorage.getItem('smproOfferDismissed') && !location.pathname.endsWith('register.html') && !location.pathname.endsWith('offer.html')) {
-   setTimeout(openOffer, 1000);
- }
- window.addEventListener('hashchange', () => {
-   if (location.hash === '#demo-registration') openOffer();
- });
- if(close)close.addEventListener('click',()=>{closeOffer();sessionStorage.setItem('smproOfferDismissed','1')});
- if(overlay)overlay.addEventListener('click',e=>{if(e.target===overlay){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open')){closeOffer();sessionStorage.setItem('smproOfferDismissed','1')}});
- document.querySelectorAll('a[href="offer.html"],a[href^="offer.html?"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openOffer()}));
- if(form)form.addEventListener('submit',async e=>{
-  e.preventDefault();if(!form.reportValidity())return;
-  btn.disabled=true;btn.textContent='Saving…';result.textContent='';
-  try{
-   if(API_BASE.includes('YOUR-WORKER-SUBDOMAIN'))throw new Error('Secure registration is not active yet. Please contact our AI Assistant on WhatsApp.');
-   const fd=new FormData(form);const payload=Object.fromEntries(fd.entries());payload.consent=!!fd.get('consent');payload.source='offer_popup';
-   const r=await fetch(API_BASE+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-   const data=await r.json();if(!r.ok)throw new Error(data.error||'Unable to save enquiry.');
-   window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_registration_complete'});
-   form.style.display='none';document.querySelector('.smpro-form-intro').textContent='Thank you! Your registration has been saved.';
-   const downloadUrl=API_BASE+'/api/download/'+encodeURIComponent(data.downloadToken);
-    const a=document.createElement('a');
-    a.className='smpro-submit';
-    a.style.display='inline-block';
-    a.style.textDecoration='none';
-    a.href=downloadUrl;
-    a.textContent='DOWNLOAD DEMO ZIP';
-    a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'demo_download'});});
-    result.textContent='Registration successful. Your demo download is starting… ';
-    result.append(a);
-    window.dataLayer=window.dataLayer||[];
-    window.dataLayer.push({event:'demo_download'});
-    // Start the download without navigating away from the website.
-    // A hidden iframe follows the Worker 302 redirect while this page stays open.
-    const downloadFrame=document.createElement('iframe');
-    downloadFrame.style.display='none';
-    downloadFrame.setAttribute('aria-hidden','true');
-    downloadFrame.src=downloadUrl;
-    document.body.appendChild(downloadFrame);
-  }catch(err){result.textContent=err.message;btn.disabled=false;btn.textContent='SAVE & SUBMIT';}
- });
+(function () {
+  function initSchoolMateOffer() {
+    const overlay = document.getElementById('smpro-offer-overlay');
+    const close = document.getElementById('smpro-offer-close');
+    const form = document.getElementById('smproOfferForm');
+    const btn = document.getElementById('smproOfferSubmit');
+    const result = document.getElementById('smproOfferResult');
+    const API_BASE = 'https://dry-forest-4efcschoolmatepro-enquiries.schoolmatepro.workers.dev';
+
+    if (!overlay) {
+      console.error('SchoolMate Pro offer modal markup is missing.');
+      return;
+    }
+
+    function openOffer() {
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOffer() {
+      overlay.classList.remove('is-open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // Open immediately for direct links containing #demo-registration.
+    if (window.location.hash === '#demo-registration') {
+      openOffer();
+    } else if (!sessionStorage.getItem('smproOfferDismissed') &&
+               !window.location.pathname.endsWith('register.html') &&
+               !window.location.pathname.endsWith('offer.html')) {
+      // Show the offer promptly on a normal visit.
+      window.setTimeout(openOffer, 1000);
+    }
+
+    window.addEventListener('hashchange', function () {
+      if (window.location.hash === '#demo-registration') openOffer();
+    });
+
+    document.querySelectorAll('a[href$="#demo-registration"]').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        const target = new URL(link.href, window.location.href);
+        if (target.pathname === window.location.pathname) {
+          event.preventDefault();
+          if (window.location.hash !== '#demo-registration') {
+            history.replaceState(null, '', '#demo-registration');
+          }
+          openOffer();
+        }
+      });
+    });
+
+    if (close) close.addEventListener('click', function () {
+      closeOffer();
+      sessionStorage.setItem('smproOfferDismissed', '1');
+    });
+
+    overlay.addEventListener('click', function (event) {
+      if (event.target === overlay) {
+        closeOffer();
+        sessionStorage.setItem('smproOfferDismissed', '1');
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeOffer();
+    });
+
+    if (!form || !btn || !result) {
+      console.error('SchoolMate Pro offer form controls are missing.');
+      return;
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      result.textContent = '';
+
+      try {
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData.entries());
+        payload.consent = formData.get('consent') === 'on';
+        payload.source = 'offer_popup';
+
+        const response = await fetch(API_BASE + '/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        let data;
+        try {
+          data = await response.json();
+        } catch (_) {
+          throw new Error('Registration server returned an unreadable response. Please try again.');
+        }
+
+        if (!response.ok) throw new Error(data.error || 'Unable to save enquiry.');
+        if (!data.downloadToken) {
+          throw new Error('Registration was saved, but the download token was not returned. Please contact SchoolMate Pro support.');
+        }
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'demo_registration_complete' });
+
+        form.style.display = 'none';
+        const intro = document.querySelector('.smpro-form-intro');
+        if (intro) intro.textContent = 'Thank you! Your registration has been saved. Your download should start automatically.';
+
+        const downloadUrl = API_BASE + '/api/download/' + encodeURIComponent(data.downloadToken);
+
+        // Keep the website page open. A visible link remains available if the browser
+        // blocks an automatic download from the hidden frame.
+        const downloadLink = document.createElement('a');
+        downloadLink.className = 'smpro-submit';
+        downloadLink.href = downloadUrl;
+        downloadLink.target = '_blank';
+        downloadLink.rel = 'noopener';
+        downloadLink.style.display = 'inline-block';
+        downloadLink.style.textDecoration = 'none';
+        downloadLink.textContent = 'CLICK HERE IF DOWNLOAD DOES NOT START';
+        downloadLink.addEventListener('click', function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'demo_download' });
+        });
+
+        result.textContent = 'Registration successful. Starting your demo download… ';
+        result.appendChild(downloadLink);
+
+        const frame = document.createElement('iframe');
+        frame.title = 'SchoolMate Pro demo download';
+        frame.setAttribute('aria-hidden', 'true');
+        frame.style.position = 'absolute';
+        frame.style.width = '1px';
+        frame.style.height = '1px';
+        frame.style.border = '0';
+        frame.style.left = '-9999px';
+        frame.src = downloadUrl;
+        document.body.appendChild(frame);
+      } catch (error) {
+        result.textContent = error && error.message ? error.message : 'Something went wrong. Please try again.';
+        btn.disabled = false;
+        btn.textContent = 'SAVE & SUBMIT';
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSchoolMateOffer, { once: true });
+  } else {
+    initSchoolMateOffer();
+  }
 })();
 </script>
-
 </body>
